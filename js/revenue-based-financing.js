@@ -1,6 +1,9 @@
 // Loan data
+// Loan data
 
-const comparisonTableBody = [
+
+// Loan data
+const loans = [
   {
     feature: "Repayment Structure",
     revenueBased: "% of monthly revenue",
@@ -28,77 +31,80 @@ const comparisonTableBody = [
   },
 ];
 
-const tableBody = document.getElementById("loanTableBody");
+const tableBody = document.getElementById("comparisonTableBody");
 
 // Generate rows dynamically
 loans.forEach((loan, index) => {
   const row = document.createElement("tr");
-  row.className = index % 2 === 0 ? "bg-[#EEEFE35C] " : "bg-[#EEEFE3CC] ";
+  row.className = index % 2 === 0 ? "bg-[#EEEFE35C]" : "bg-[#EEEFE3CC]";
 
   row.innerHTML = `
-        <td class="py-5 px-6 font-medium text-[#003852] font-normal text-lg">
-          ${loan.type}
-        </td>
-        <td class="py-5 px-6 text-[#003852] font-normal text-lg">${loan.best}</td>
-        <td class="py-5 px-6 text-[#003852] font-normal text-lg">${loan.highlights}</td>
-      `;
+    <td class="py-5 px-6 font-medium text-[#003852] text-lg">${loan.feature}</td>
+    <td class="py-5 px-6 text-[#003852] text-lg">${loan.revenueBased}</td>
+    <td class="py-5 px-6 text-[#003852] text-lg">${loan.traditional}</td>
+  `;
 
   tableBody.appendChild(row);
 });
+
 //steps
 
-const steps = document.querySelectorAll(".step");
-const progressLine = document.getElementById("progress");
+function initStepProgress(sectionId, defaultStep = 1) {
+  const section = document.getElementById(sectionId);
+  if (!section) return;
 
-function setActiveStep(stepNumber) {
-  const totalSteps = steps.length;
+  const steps = section.querySelectorAll(".step");
+  const progressLine = section.querySelector(".progress-line");
+  if (!steps.length || !progressLine) return;
 
-  steps.forEach((step, index) => {
-    const btn = step.querySelector(".step-btn");
-    const circle = step.querySelector(".step-circle");
+  function setActiveStep(stepNumber) {
+    const totalSteps = steps.length;
 
-    if (index + 1 === stepNumber) {
-      btn.classList.add("bg-[#7AA107]", "text-white");
-      btn.classList.remove("bg-white", "text-[#003852]");
-      circle.classList.add("bg-[#7AA107]");
-      circle.classList.remove("bg-gray-200");
-    } else {
-      btn.classList.remove("bg-[#7AA107]", "text-white");
-      btn.classList.add("bg-white", "text-[#003852]");
-      circle.classList.remove("bg-[#7AA107]");
-      circle.classList.add("bg-gray-300");
-    }
+    steps.forEach((step, index) => {
+      const btn = step.querySelector(".step-btn");
+      const circle = step.querySelector(".step-circle");
+
+      if (index + 1 === stepNumber) {
+        btn.classList.add("bg-[#7AA107]", "text-white");
+        btn.classList.remove("bg-white", "text-[#003852]");
+        circle.classList.add("bg-[#7AA107]");
+        circle.classList.remove("bg-gray-200");
+      } else {
+        btn.classList.remove("bg-[#7AA107]", "text-white");
+        btn.classList.add("bg-white", "text-[#003852]");
+        circle.classList.remove("bg-[#7AA107]");
+        circle.classList.add("bg-gray-300");
+      }
+    });
+
+    // ✅ Progress line width calculation (based on first and active circle)
+    const firstCircle = steps[0].querySelector(".step-circle");
+    const activeCircle =
+      steps[stepNumber - 1].querySelector(".step-circle");
+
+    const firstLeft = firstCircle.offsetLeft + firstCircle.offsetWidth / 2;
+    const activeLeft = activeCircle.offsetLeft + activeCircle.offsetWidth / 2;
+
+    progressLine.style.left = `${firstLeft}px`;
+    progressLine.style.width = `${activeLeft - firstLeft}px`;
+  }
+
+  // Default active step
+  setActiveStep(defaultStep);
+
+  // Click events for each step
+  steps.forEach((step) => {
+    step.addEventListener("click", () => {
+      const stepNumber = parseInt(step.dataset.step);
+      setActiveStep(stepNumber);
+    });
   });
-
-
-  const firstCircle = steps[0].querySelector(".step-circle");
-  const lastCircle = steps[totalSteps - 1].querySelector(".step-circle");
-
-  const container = progressLine.parentElement;
-  const containerWidth = container.offsetWidth;
-
-  const firstLeft = firstCircle.offsetLeft + firstCircle.offsetWidth / 2;
-  const lastLeft = lastCircle.offsetLeft + lastCircle.offsetWidth / 2;
-
-  const stepLeft =
-    steps[stepNumber - 1].querySelector(".step-circle").offsetLeft +
-    steps[stepNumber - 1].querySelector(".step-circle").offsetWidth / 2;
-
-  // Progress width only goes up to the active step
-  progressLine.style.left = `${firstLeft}px`;
-  progressLine.style.width = `${stepLeft - firstLeft}px`;
 }
 
-// Default active step
-setActiveStep(3);
 
-// Click events
-steps.forEach((step) => {
-  step.addEventListener("click", () => {
-    const stepNumber = parseInt(step.dataset.step);
-    setActiveStep(stepNumber);
-  });
-});
+initStepProgress("funds-section-2", 1);
+
+
 
 //accordion
 document.addEventListener("DOMContentLoaded", () => {
