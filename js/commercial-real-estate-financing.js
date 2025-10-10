@@ -2,33 +2,43 @@
 
 const loans = [
   {
-    feature: "Ownership",
-    equipmentLease: "No Ownership (Rent)",
-    equipmentLoan: "Yes, You are the Owner",
+    loanType: "Traditional CRE Loans",
+    risk: "Low to medium",
+    cost: "Low",
+    term: "5-25 Years",
+    bestFor: "Established businesses",
   },
   {
-    feature: "Best for",
-    equipmentLease: "Short-term use",
-    equipmentLoan: "Long-term use",
+    loanType: "SBA 504 / 7a Loans",
+    risk: "Low",
+    cost: "Low to medium",
+    term: "10-25 Years",
+    bestFor: "Small businesses",
   },
   {
-    feature: "Payment Structure",
-    equipmentLease: "Fixed rent",
-    equipmentLoan: "Repayment & Interest",
+    loanType: "Revenue-Based",
+    risk: "High",
+    cost: "High",
+    term: "Flexible",
+    bestFor: "Revenue-rich, asset-light",
   },
   {
-    feature: "Upgrades",
-    equipmentLease: "Easy at term end",
-    equipmentLoan: "May require resale/trade-in",
+    loanType: "Lines of Credit",
+    risk: "Medium",
+    cost: "Medium",
+    term: "Revolving",
+    bestFor: "Ongoing capital needs",
   },
   {
-    feature: "Tax Benefits",
-    equipmentLease: "Deduct lease cost",
-    equipmentLoan: "May use Depreciate & Sec. 179",
+    loanType: "Equipment Financing",
+    risk: "Low to medium",
+    cost: "Low",
+    term: "1-7 Years",
+    bestFor: "Equipment purchases",
   },
 ];
 
-const tableBody = document.getElementById("equipmentFinancing");
+const tableBody = document.getElementById("loanComparison");
 
 // Generate rows dynamically
 loans.forEach((loan, index) => {
@@ -36,9 +46,13 @@ loans.forEach((loan, index) => {
   row.className = index % 2 === 0 ? "bg-[#EEEFE35C]" : "bg-[#EEEFE3CC]";
 
   row.innerHTML = `
-    <td class="py-5 px-6 font-medium text-[#003852] text-lg">${loan.feature}</td>
-    <td class="py-5 px-6 text-[#003852] text-lg">${loan.equipmentLease}</td>
-    <td class="py-5 px-6 text-[#003852] text-lg">${loan.equipmentLoan}</td>
+    <td class="py-5 px-6 font-medium text-[#003852] text-lg">${loan.loanType}</td>
+    <td class="py-5 px-6 text-[#003852] text-lg">${loan.risk}</td>
+    <td class="py-5 px-6 text-[#003852] text-lg">${loan.cost}</td>
+    <td class="py-5 px-6 text-[#003852] text-lg">${loan.term}</td>
+    <td class="py-5 px-6 text-[#003852] text-lg">${loan.bestFor}</td>
+  `;
+  `;
   `;
 
   tableBody.appendChild(row);
@@ -100,7 +114,7 @@ function initStepProgress(sectionSelector, defaultStep = 1) {
 }
 
 // Initialize multiple sections
-initStepProgress("#funds-section-4", 3);
+initStepProgress("#funds-section-6", 3);
 
 //accordion
 document.addEventListener("DOMContentLoaded", () => {
