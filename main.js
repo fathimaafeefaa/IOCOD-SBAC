@@ -66,7 +66,7 @@ function setActiveStep(stepNumber) {
     }
   });
 
-  // ✅ Progress line width calculation based on first and last circles
+  
   const firstCircle = steps[0].querySelector(".step-circle");
   const lastCircle = steps[totalSteps - 1].querySelector(".step-circle");
 
@@ -95,25 +95,31 @@ steps.forEach(step => {
 });
 
 
-//accordion
-  document.addEventListener("DOMContentLoaded", () => {
-    const faqItems = document.querySelectorAll(".faq-item");
 
-    faqItems.forEach(item => {
-      const question = item.querySelector(".faq-question");
-      const answer = item.querySelector(".faq-answer");
-      const toggle = item.querySelector(".faq-toggle");
+// Accordion
+// Accordion
+document.addEventListener("DOMContentLoaded", () => {
+  const faqItems = document.querySelectorAll(".faq-item");
 
-      question.addEventListener("click", () => {
-        // Toggle visibility
-        answer.classList.toggle("hidden");
+  faqItems.forEach(item => {
+    const question = item.querySelector(".faq-question");
+    const answer = item.querySelector(".faq-answer");
+    const toggle = item.querySelector(".faq-toggle");
 
-        // Change + to ×
-        if (answer.classList.contains("hidden")) {
-          toggle.textContent = "+";
-        } else {
-          toggle.textContent = "×";
+    question.addEventListener("click", () => {
+      // Close all other items first
+      faqItems.forEach(otherItem => {
+        if (otherItem !== item) {
+          otherItem.querySelector(".faq-answer").classList.add("hidden");
+          otherItem.querySelector(".faq-toggle").textContent = "+";
         }
       });
+
+      // Toggle current item
+      answer.classList.toggle("hidden");
+
+      // Change + to ×
+      toggle.textContent = answer.classList.contains("hidden") ? "+" : "×";
     });
   });
+});

@@ -1,0 +1,128 @@
+// Loan data
+
+const comparisonTableBody = [
+  {
+    feature: "Repayment Structure",
+    revenueBased: "% of monthly revenue",
+    traditional: "Fixed monthly payments",
+  },
+  {
+    feature: "Flexibility",
+    revenueBased: "Payments scale with sales",
+    traditional: "Payments remain the same",
+  },
+  {
+    feature: "Ownership",
+    revenueBased: "No equity dilution",
+    traditional: "N/A",
+  },
+  {
+    feature: "Cash Flow Impact",
+    revenueBased: "Lighter during slow months",
+    traditional: "Strain during downturns",
+  },
+  {
+    feature: "Speed",
+    revenueBased: "Approval & funding in days",
+    traditional: "Often weeks or months",
+  },
+];
+
+const tableBody = document.getElementById("loanTableBody");
+
+// Generate rows dynamically
+loans.forEach((loan, index) => {
+  const row = document.createElement("tr");
+  row.className = index % 2 === 0 ? "bg-[#EEEFE35C] " : "bg-[#EEEFE3CC] ";
+
+  row.innerHTML = `
+        <td class="py-5 px-6 font-medium text-[#003852] font-normal text-lg">
+          ${loan.type}
+        </td>
+        <td class="py-5 px-6 text-[#003852] font-normal text-lg">${loan.best}</td>
+        <td class="py-5 px-6 text-[#003852] font-normal text-lg">${loan.highlights}</td>
+      `;
+
+  tableBody.appendChild(row);
+});
+//steps
+
+const steps = document.querySelectorAll(".step");
+const progressLine = document.getElementById("progress");
+
+function setActiveStep(stepNumber) {
+  const totalSteps = steps.length;
+
+  steps.forEach((step, index) => {
+    const btn = step.querySelector(".step-btn");
+    const circle = step.querySelector(".step-circle");
+
+    if (index + 1 === stepNumber) {
+      btn.classList.add("bg-[#7AA107]", "text-white");
+      btn.classList.remove("bg-white", "text-[#003852]");
+      circle.classList.add("bg-[#7AA107]");
+      circle.classList.remove("bg-gray-200");
+    } else {
+      btn.classList.remove("bg-[#7AA107]", "text-white");
+      btn.classList.add("bg-white", "text-[#003852]");
+      circle.classList.remove("bg-[#7AA107]");
+      circle.classList.add("bg-gray-300");
+    }
+  });
+
+
+  const firstCircle = steps[0].querySelector(".step-circle");
+  const lastCircle = steps[totalSteps - 1].querySelector(".step-circle");
+
+  const container = progressLine.parentElement;
+  const containerWidth = container.offsetWidth;
+
+  const firstLeft = firstCircle.offsetLeft + firstCircle.offsetWidth / 2;
+  const lastLeft = lastCircle.offsetLeft + lastCircle.offsetWidth / 2;
+
+  const stepLeft =
+    steps[stepNumber - 1].querySelector(".step-circle").offsetLeft +
+    steps[stepNumber - 1].querySelector(".step-circle").offsetWidth / 2;
+
+  // Progress width only goes up to the active step
+  progressLine.style.left = `${firstLeft}px`;
+  progressLine.style.width = `${stepLeft - firstLeft}px`;
+}
+
+// Default active step
+setActiveStep(3);
+
+// Click events
+steps.forEach((step) => {
+  step.addEventListener("click", () => {
+    const stepNumber = parseInt(step.dataset.step);
+    setActiveStep(stepNumber);
+  });
+});
+
+//accordion
+document.addEventListener("DOMContentLoaded", () => {
+  const faqItems = document.querySelectorAll(".faq-item");
+
+  faqItems.forEach((item) => {
+    const question = item.querySelector(".faq-question");
+    const answer = item.querySelector(".faq-answer");
+    const toggle = item.querySelector(".faq-toggle");
+
+    question.addEventListener("click", () => {
+      // Close all other items first
+      faqItems.forEach((otherItem) => {
+        if (otherItem !== item) {
+          otherItem.querySelector(".faq-answer").classList.add("hidden");
+          otherItem.querySelector(".faq-toggle").textContent = "+";
+        }
+      });
+
+      // Toggle current item
+      answer.classList.toggle("hidden");
+
+      // Change + to ×
+      toggle.textContent = answer.classList.contains("hidden") ? "+" : "×";
+    });
+  });
+});
