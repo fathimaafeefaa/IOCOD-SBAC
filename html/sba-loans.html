@@ -34,13 +34,57 @@
     </style>
 
     <section id="sba-loans">
-      <div class="flex flex-col justify-between min-h-screen lg:gap-10">
+      <div class="flex flex-col justify-between min-h-screen">
         <div
-          class="flex flex-col md:flex-row md:justify-center md:gap-10 bg-[#0083BE0F] p-4 md:p-6 text-center md:text-left"
+          id="sub-nav"
+          class="flex flex-col md:flex-row md:justify-between lg:justify-center md:items-center  gap-4 md:gap-10 bg-[#0083BE0F] p-4 md:p-6"
         >
-          <p class="font-medium text-sm mb-2 md:mb-0">Funding Solutions :</p>
+          <!-- Mobile: hamburger and label left-aligned; Desktop: original layout -->
+          <div class="flex w-full items-center md:hidden">
+            <button
+              id="subNavToggle"
+              aria-expanded="false"
+              aria-controls="subNavLinks"
+              class="flex items-center justify-start p-2 rounded-md border border-transparent hover:bg-white/30"
+            >
+              <span class="sr-only">Open funding solutions</span>
+              <svg
+                id="hamburgerIcon"
+                class="w-6 h-6 text-[#025B84]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                ></path>
+              </svg>
+              <svg
+                id="closeIcon"
+                class="w-6 h-6 text-[#025B84] hidden"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                ></path>
+              </svg>
+            </button>
+            <p class="font-Medium text-sm ml-2">Funding Solutions :</p>
+          </div>
+          <p class="font-Medium text-sm hidden md:block">Funding Solutions :</p>
           <div
-            class="md:flex flex-wrap justify-center md:justify-start gap-4 md:gap-12"
+            id="subNavLinks"
+            class="hidden md:flex flex-wrap gap-4 md:gap-14"
           >
             <a
               href="/html/sba-loans.html"
@@ -147,7 +191,7 @@
         </div>
 
         <!-- Bottom info bar -->
-        <div
+        <div id="bottom"
           class="flex justify-between bg-[#025B84] text-white py-6 px-6 md:px-9 gap-6 md:gap-0 text-center md:text-left"
         >
           <div class="flex flex-col items-center md:items-start">
@@ -278,7 +322,8 @@
       </div>
 
       <!-- steps -->
-      <div
+    
+  <div
         class="mx-auto max-w-7xl flex flex-col lg:flex-row gap-10 py-16 px-4 sm:px-6 lg:px-12 bg-[#025B84] text-white"
       >
         <!-- Steps Column -->
@@ -394,7 +439,6 @@
           />
         </div>
       </div>
-
       <!-- Benefits of SBA Loans for Small Businesses -->
 
       <div class="bg-[#F8F9F4]">
@@ -1044,7 +1088,7 @@
           <h1
             class="font-normal text-4xl sm:text-5xl md:text-6xl text-[#003852] leading-tight"
           >
-            Power your business with
+            Power your business with <br class="hidden lg:block">
             <strong>flexible financing options</strong>
           </h1>
 
@@ -1173,5 +1217,67 @@
     </section>
 
     <script src="/js/sba-loans.js"></script>
+    <script>
+      (function () {
+        const toggle = document.getElementById("subNavToggle");
+        const links = document.getElementById("subNavLinks");
+        const hamburger = document.getElementById("hamburgerIcon");
+        const closeIcon = document.getElementById("closeIcon");
+
+        if (!toggle || !links) return;
+
+        function openNav() {
+          links.classList.remove("hidden");
+          links.classList.add("flex");
+          toggle.setAttribute("aria-expanded", "true");
+          if (hamburger) hamburger.classList.add("hidden");
+          if (closeIcon) closeIcon.classList.remove("hidden");
+        }
+
+        function closeNav() {
+          links.classList.remove("flex");
+          links.classList.add("hidden");
+          toggle.setAttribute("aria-expanded", "false");
+          if (hamburger) hamburger.classList.remove("hidden");
+          if (closeIcon) closeIcon.classList.add("hidden");
+        }
+
+        toggle.addEventListener("click", function (e) {
+          const isOpen = toggle.getAttribute("aria-expanded") === "true";
+          if (isOpen) closeNav();
+          else openNav();
+        });
+
+        // close when clicking outside
+        document.addEventListener("click", function (e) {
+          if (
+            !links.contains(e.target) &&
+            !toggle.contains(e.target) &&
+            window.innerWidth < 768
+          ) {
+            closeNav();
+          }
+        });
+
+        // ensure correct state on resize
+        window.addEventListener("resize", function () {
+          if (window.innerWidth >= 768) {
+            // show links in md+ screens
+            links.classList.remove("hidden");
+            links.classList.add("flex");
+            toggle.setAttribute("aria-expanded", "false");
+            if (hamburger) hamburger.classList.remove("hidden");
+            if (closeIcon) closeIcon.classList.add("hidden");
+          } else {
+            // hide by default on small screens
+            links.classList.remove("flex");
+            links.classList.add("hidden");
+            toggle.setAttribute("aria-expanded", "false");
+            if (hamburger) hamburger.classList.remove("hidden");
+            if (closeIcon) closeIcon.classList.add("hidden");
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
