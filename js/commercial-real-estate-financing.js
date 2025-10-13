@@ -46,11 +46,11 @@ loans.forEach((loan, index) => {
   row.className = index % 2 === 0 ? "bg-[#EEEFE35C]" : "bg-[#EEEFE3CC]";
 
   row.innerHTML = `
-    <td class="py-5 px-6 font-medium text-[#003852] text-lg">${loan.loanType}</td>
-    <td class="py-5 px-6 text-[#003852] text-lg">${loan.risk}</td>
-    <td class="py-5 px-6 text-[#003852] text-lg">${loan.cost}</td>
-    <td class="py-5 px-6 text-[#003852] text-lg">${loan.term}</td>
-    <td class="py-5 px-6 text-[#003852] text-lg">${loan.bestFor}</td>
+    <td class="py-5 px-6 font-medium text-[#003852] text-base sm:text-lg">${loan.loanType}</td>
+    <td class="py-5 px-6 text-[#003852] text-base sm:text-lg">${loan.risk}</td>
+    <td class="py-5 px-6 text-[#003852] text-base sm:text-lg">${loan.cost}</td>
+    <td class="py-5 px-6 text-[#003852] text-base sm:text-lg">${loan.term}</td>
+    <td class="py-5 px-6 text-[#003852] text-base sm:text-lg">${loan.bestFor}</td>
   `;
   `;
   `;
